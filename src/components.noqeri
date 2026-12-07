@@ -1285,3 +1285,153 @@ component DonutMetric(labelText: string, valueText: string, percentage: string) 
         figcaption { strong { valueText } span class: "nui-muted" { labelText } }
     }
 }
+
+// Premium Noqeri UI composition primitives.
+// These stay intentionally bounded: use ordinary Noqeri elements for arbitrary children.
+
+component Kicker(text: string) {
+    p class: "nui-kicker" { text }
+}
+
+component DisplayHeading(text: string) {
+    h1 class: "nui-display-xl" { text }
+}
+
+component Frame() {
+    div class: "nui-frame" {}
+}
+
+component Surface(title: string, description: string) {
+    section class: "nui-surface nui-stack" {
+        h3 class: "nui-surface-title" { title }
+        p class: "nui-muted" { description }
+    }
+}
+
+component Toolbar(title: string, description: string) {
+    header class: "nui-toolbar" {
+        div class: "nui-toolbar-copy" {
+            strong class: "nui-strong" { title }
+            small class: "nui-muted" { description }
+        }
+    }
+}
+
+component ActionRow(primaryLabel: string, secondaryLabel: string) {
+    div class: "nui-action-row" {
+        button type: "button" class: "nui-button" { primaryLabel }
+        button type: "button" class: "nui-button nui-button-secondary" { secondaryLabel }
+    }
+}
+
+component CommandTrigger(labelText: string, shortcutText: string) {
+    button type: "button" class: "nui-command-trigger" aria_label: labelText {
+        span { labelText }
+        kbd class: "nui-kbd nui-command-shortcut" { shortcutText }
+    }
+}
+
+component IconAction(labelText: string, symbolText: string) {
+    button type: "button" class: "nui-button nui-icon-action" aria_label: labelText {
+        span aria_hidden: true { symbolText }
+    }
+}
+
+component StatusPill(labelText: string) {
+    span class: "nui-status-pill" role: "status" { labelText }
+}
+
+component StatusPillSuccess(labelText: string) {
+    span class: "nui-status-pill nui-status-pill-success" role: "status" { labelText }
+}
+
+component StatusPillWarning(labelText: string) {
+    span class: "nui-status-pill nui-status-pill-warning" role: "status" { labelText }
+}
+
+component MetricCard(labelText: string, valueText: string, detailText: string) {
+    article class: "nui-metric-card" {
+        p class: "nui-stat-label" { labelText }
+        strong class: "nui-metric-card-value" { valueText }
+        small class: "nui-muted" { detailText }
+    }
+}
+
+component TrendIndicator(labelText: string, valueText: string, direction: string) {
+    div class: "nui-trend-indicator" {
+        span class: "nui-stat-label" { labelText }
+        strong class: "nui-trend-value" { valueText }
+        span class: "nui-trend nui-trend-" + direction { direction }
+    }
+}
+
+component ActivityItem(timeText: string, titleText: string, detailText: string) {
+    article class: "nui-activity-item" {
+        time class: "nui-activity-time" { timeText }
+        div class: "nui-activity-copy" {
+            strong class: "nui-strong" { titleText }
+            p class: "nui-muted" { detailText }
+        }
+    }
+}
+
+component ProgressRing(labelText: string, valueText: string, percentage: string) {
+    figure class: "nui-progress-ring-card" aria_label: labelText {
+        div class: "nui-progress-ring nui-ring-" + percentage role: "img" aria_label: valueText + " " + labelText {}
+        figcaption {
+            strong { valueText }
+            span class: "nui-muted" { labelText }
+        }
+    }
+}
+
+component NavRailItem(labelText: string, href: string, active: bool) {
+    a href: href class: "nui-rail-link" aria_current: active { labelText }
+}
+
+component CodeHeader(fileName: string, languageLabel: string) {
+    header class: "nui-code-header" {
+        strong { fileName }
+        span class: "nui-code-language" { languageLabel }
+    }
+}
+
+component CalloutAction(titleText: string, messageText: string, actionText: string, href: string) {
+    aside class: "nui-callout-action" role: "note" {
+        div class: "nui-callout-copy" {
+            strong class: "nui-strong" { titleText }
+            p class: "nui-muted" { messageText }
+        }
+        a href: href class: "nui-button nui-button-secondary" { actionText }
+    }
+}
+
+component ToastAction(titleText: string, messageText: string, actionText: string, href: string) {
+    aside class: "nui-toast nui-toast-action" role: "status" aria_live: "polite" {
+        div {
+            strong { titleText }
+            span { messageText }
+        }
+        a href: href class: "nui-inline-link" { actionText }
+    }
+}
+
+component FilterBar(labelText: string, firstLabel: string, secondLabel: string) {
+    fieldset class: "nui-filter-bar" {
+        legend class: "nui-sr-only" { labelText }
+        label class: "nui-filter-option" {
+            input type: "radio" name: labelText value: firstLabel checked: true {}
+            span { firstLabel }
+        }
+        label class: "nui-filter-option" {
+            input type: "radio" name: labelText value: secondLabel {}
+            span { secondLabel }
+        }
+    }
+}
+
+component DividerLabel(labelText: string) {
+    div class: "nui-divider-label" {
+        span { labelText }
+    }
+}
