@@ -2,7 +2,7 @@
 
 Noqeri-native UI library with **204 component declarations** and the SDK's core UI. Zero JavaScript, .mjs, TypeScript, Node.js, npm, hydration or browser framework in shipped source and rendered output. The compiler generates standard HTML and CSS; advanced interactions use browser-native controls and native server actions.
 
-> Development version 0.0.5. The previously published 0.0.3 archive is immutable and still contains the old optional adapter. This source revision has not been published to Nodules.
+> Development version 0.0.6. The previously published 0.0.3 archive is immutable and still contains the old optional adapter. This source revision has not been published to Nodules.
 
 ## Build
 
