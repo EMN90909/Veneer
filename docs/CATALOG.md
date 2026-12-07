@@ -70,3 +70,35 @@ All entries below are native web DSL components. Use `import "noqeri/ui" as ui` 
 ## Limitations
 
 Controls use native browser behavior and form submission. Disclosure is not a modal, route tabs are navigation rather than ARIA tabs, and the data table is deliberately a bounded static table. Use the server for validation, sorting, filtering, pagination, and state. No arbitrary child slots, focus-trapped dialogs, virtualized lists, live comboboxes, or reactive charts are claimed.
+
+## Premium composition layer
+
+### Shells and navigation
+
+- `Kicker(text: string)`
+- `DisplayHeading(text: string)`
+- `Frame()`
+- `Surface(title: string, description: string)`
+- `Toolbar(title: string, description: string)`
+- `NavRailItem(labelText: string, href: string, active: bool)`
+
+### Actions
+
+- `ActionRow(primaryLabel: string, secondaryLabel: string)`
+- `CommandTrigger(labelText: string, shortcutText: string)`
+- `IconAction(labelText: string, symbolText: string)`
+- `CalloutAction(titleText: string, messageText: string, actionText: string, href: string)`
+- `ToastAction(titleText: string, messageText: string, actionText: string, href: string)`
+- `FilterBar(labelText: string, firstLabel: string, secondLabel: string)`
+- `DividerLabel(labelText: string)`
+
+### Data display
+
+- `StatusPill(labelText: string)`, `StatusPillSuccess(labelText: string)`, `StatusPillWarning(labelText: string)`
+- `MetricCard(labelText: string, valueText: string, detailText: string)`
+- `TrendIndicator(labelText: string, valueText: string, direction: string)`
+- `ActivityItem(timeText: string, titleText: string, detailText: string)`
+- `ProgressRing(labelText: string, valueText: string, percentage: string)`
+- `CodeHeader(fileName: string, languageLabel: string)`
+
+The premium layer is intentionally bounded. It adds composition and visual hierarchy without claiming a client-side command palette, reactive dashboard state, or arbitrary child slots. Use native server actions and ordinary Noqeri elements when a workflow needs behavior beyond these primitives.

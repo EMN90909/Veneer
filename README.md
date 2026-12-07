@@ -1,8 +1,8 @@
 # Noqeri UI
 
-Noqeri-native UI library with **204 component declarations** and the SDK's core UI. Zero JavaScript, .mjs, TypeScript, Node.js, npm, hydration or browser framework in shipped source and rendered output. The compiler generates standard HTML and CSS; advanced interactions use browser-native controls and native server actions.
+Noqeri-native UI library with **225 component declarations** and the SDK's core UI. Zero JavaScript, .mjs, TypeScript, Node.js, npm, hydration or browser framework in shipped source and rendered output. The compiler generates standard HTML and CSS; advanced interactions use browser-native controls and native server actions.
 
-> Development version 0.0.5. The previously published 0.0.3 archive is immutable and still contains the old optional adapter. This source revision has not been published to Nodules.
+> Development version 0.0.6. The previously published 0.0.3 archive is immutable and still contains the old optional adapter. This source revision has not been published to Nodules.
 
 ## Build
 
@@ -50,3 +50,16 @@ New versions must be published separately to preserve immutable releases.
 
 ## Licensing
 Noqeri UI and pinned vendor modules are MIT, with attribution in vendor/README.md. Core components loaded from the compiler remain Apache-2.0.
+
+## Premium composition layer
+
+The 0.6 design layer adds a deliberate Noqeri theme and composition primitives for product shells, dashboards, documentation and developer tools. Add `nui-theme-noqeri` to the root alongside `nui-root` for the graphite/ivory palette, signal amber, tighter type scale and restrained elevation.
+
+New families include:
+
+- Shell and navigation: `Frame`, `Surface`, `Toolbar`, `NavRailItem`
+- Actions: `ActionRow`, `CommandTrigger`, `IconAction`, `CalloutAction`
+- Data: `MetricCard`, `TrendIndicator`, `ActivityItem`, `ProgressRing`
+- Feedback and content: `StatusPill`, `ToastAction`, `Kicker`, `DisplayHeading`, `CodeHeader`, `FilterBar`, `DividerLabel`
+
+Motion names map to purposeful CSS patterns: reveal, pop-in, press/tap feedback, and native accordion/collapse. All new motion stops under `prefers-reduced-motion`. See [design rules](../DESIGN.md), [design direction](docs/DESIGN_DIRECTION.md), and [catalog](docs/CATALOG.md).
