@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: MIT
+// Premium Noqeri UI composition example.
+import "noqeri/ui" as ui
+
+route "/" {
+    main id: "main-content" class: "nui-root nui-theme-noqeri" {
+        div class: "nui-frame" {
+            div class: "nui-container nui-stack nui-stack-lg" {
+                ui.PageHeader("NOQERI UI", "A calm system for native interfaces", "Precise primitives, honest browser behavior, and a visual rhythm that stays out of the way.")
+                div class: "nui-toolbar" {
+                    ui.Kicker("COMPONENT EXPLORER")
+                    div class: "nui-action-row" {
+                        ui.CommandTrigger("Search components", "⌘K")
+                        ui.Button("Start building")
+                    }
+                }
+                div class: "nui-auto-grid" {
+                    ui.MetricCard("Components", "224", "Native declarations")
+                    ui.MetricCard("Runtime", "0 KB", "Client JavaScript")
+                    ui.TrendIndicator("Coverage", "98%", "up")
+                }
+                div class: "nui-layout-sidebar" {
+                    nav class: "nui-nav-rail" aria_label: "Component sections" {
+                        ui.NavRailItem("Foundations", "#foundations", true)
+                        ui.NavRailItem("Actions", "#actions", false)
+                        ui.NavRailItem("Feedback", "#feedback", false)
+                    }
+                    section class: "nui-surface nui-stack" id: "foundations" {
+                        ui.SectionHeading("Build with intent", "Use spacing and semantics before decoration.")
+                        ui.CodeHeader("examples/premium/main.noqeri", "Noqeri")
+                        ui.CodeBlock("noqeri", "import \"noqeri/ui\" as ui")
+                    }
+                }
+            }
+        }
+    }
+}
