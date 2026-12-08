@@ -1,4 +1,4 @@
-# Noqeri UI
+# Veneer
 
 Noqeri-native UI library with **204 component declarations** and the SDK's core UI. Zero JavaScript, .mjs, TypeScript, Node.js, npm, hydration or browser framework in shipped source and rendered output. The compiler generates standard HTML and CSS; advanced interactions use browser-native controls and native server actions.
 
@@ -44,9 +44,9 @@ The browser smoke test runs with JavaScript disabled. No equivalent performance 
 
 ## Package
 ```sh
-noqeri pkg pack . dist/noqeri-ui-0.3.0.stash
+noqeri pkg pack . dist/veneer-0.3.0.stash
 ```
 New versions must be published separately to **Stashes** to preserve immutable releases.
 
 ## Licensing
-Noqeri UI and pinned vendor modules are MIT, with attribution in vendor/README.md. Core components loaded from the compiler remain Apache-2.0.
+Veneer and pinned vendor modules are MIT, with attribution in vendor/README.md. Core components loaded from the compiler remain Apache-2.0.
