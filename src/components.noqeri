@@ -1285,3 +1285,28 @@ component DonutMetric(labelText: string, valueText: string, percentage: string) 
         figcaption { strong { valueText } span class: "nui-muted" { labelText } }
     }
 }
+
+// Stable 0.4 primitives. Prefer these variant/data-driven APIs for new work;
+// the named helpers above remain compatibility aliases for older applications.
+component ButtonVariant(label: string, variant: string, size: string) {
+    button type: "button" class: "nui-button nui-button-" + variant + " nui-button-size-" + size { label }
+}
+
+component LinkVariant(label: string, href: string, variant: string, size: string) {
+    a href: href class: "nui-button nui-button-" + variant + " nui-button-size-" + size { label }
+}
+
+component Progress(label: string, value: string, maximum: string) {
+    div class: "nui-progress-group" {
+        span class: "nui-progress-label" { label }
+        meter class: "nui-progress-meter" min: 0 max: maximum value: value aria_label: label { value }
+    }
+}
+
+component StatusBadge(label: string, tone: string) {
+    span class: "nui-badge nui-badge-" + tone { label }
+}
+
+component FieldMessage(message: string, tone: string) {
+    p class: "nui-field-message nui-field-message-" + tone role: "status" { message }
+}

@@ -1,4 +1,4 @@
-/* Noqeri UI 0.4.0 | MIT | CSS-only design tokens and accessible primitives */
+/* Veneer 0.4.0 | MIT | native, calm, precise UI system */
 :root {
   color-scheme: light;
   --nui-primary: var(--nq-primary, #fb5607);
@@ -12,13 +12,16 @@
   --nui-border: var(--nq-border, #dbe1e9);
   --nui-ring: color-mix(in srgb, var(--nui-primary) 32%, transparent);
   --nui-soft: color-mix(in srgb, var(--nui-primary) 8%, var(--nui-surface));
-  --nui-radius: 12px;
+  --nui-radius: 10px;
   --nui-radius-sm: 8px;
   --nui-radius-lg: 18px;
   --nui-shadow-sm: 0 1px 2px rgb(15 23 42 / .045);
-  --nui-shadow: 0 8px 24px rgb(15 23 42 / .055), 0 1px 3px rgb(15 23 42 / .045);
+  --nui-shadow: 0 12px 30px rgb(15 23 42 / .075), 0 2px 6px rgb(15 23 42 / .045);
   --nui-space: 1rem;
   --nui-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --nui-duration-fast: 140ms;
+  --nui-duration: 220ms;
+  --nui-ease: cubic-bezier(.22,1,.36,1);
 }
 .nui-theme-dark {
   color-scheme: dark;
@@ -59,6 +62,11 @@
 .nui-strong {font-weight:700}
 .nui-inline-link {color:var(--nui-primary);text-decoration:underline;text-underline-offset:3px}
 .nui-button {display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:42px;padding:.58rem 1.1rem;border:1px solid transparent;border-radius:var(--nui-radius-sm);background:var(--nui-primary);color:var(--nui-primary-text);font-weight:650;text-decoration:none;line-height:1.3;box-shadow:var(--nui-shadow-sm);transition:background-color .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease}
+.nui-button-primary {background:var(--nui-primary);color:var(--nui-primary-text)}
+.nui-button-danger {background:#c32c36;color:#fff}
+.nui-button-size-sm {min-height:34px;padding:.38rem .78rem;font-size:.86rem}
+.nui-button-size-lg {min-height:48px;padding:.7rem 1.3rem;font-size:1rem}
+.nui-button-plain {background:transparent;color:var(--nui-text);box-shadow:none}
 .nui-button:not(:disabled):hover {background:var(--nui-primary-hover);transform:translateY(-1px);box-shadow:var(--nui-shadow)}
 .nui-button:active {transform:translateY(0)}
 .nui-button-secondary {background:var(--nui-soft);color:var(--nui-text);border-color:var(--nui-border)}
@@ -66,7 +74,6 @@
 .nui-button-outline {background:transparent;border-color:var(--nui-border);color:var(--nui-text)}
 .nui-button-ghost {background:transparent;color:var(--nui-text);box-shadow:none}
 .nui-button-ghost:not(:disabled):hover {background:var(--nui-soft);box-shadow:none}
-.nui-button-danger {background:#c32c36;color:white}
 .nui-button-danger:not(:disabled):hover {background:#a7232c}
 .nui-button-small {min-height:32px;padding:.35rem .75rem;font-size:.85rem}
 .nui-card,.nui-panel,.nui-paper {background:var(--nui-surface);border:1px solid var(--nui-border);border-radius:var(--nui-radius-lg);padding:1.3rem;box-shadow:var(--nui-shadow-sm);min-width:0}
@@ -156,6 +163,8 @@
 .nui-progress-label {color:var(--nui-muted);font-size:.83rem;font-weight:650}
 .nui-progress-track {height:8px;border-radius:999px;overflow:hidden;background:var(--nui-border)}
 .nui-progress-fill {display:block;height:100%;border-radius:inherit;background:var(--nui-primary)}
+.nui-progress-meter {width:100%;height:.65rem;accent-color:var(--nui-primary)}
+.nui-field-message {font-size:.82rem;margin:0}.nui-field-message-success {color:#147349}.nui-field-message-error {color:#c12e43}.nui-field-message-info {color:var(--nui-muted)}
 .nui-progress-25 {width:25%}.nui-progress-50 {width:50%}.nui-progress-75 {width:75%}.nui-progress-100 {width:100%}
 .nui-avatar {display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--nui-soft);color:var(--nui-primary);font-weight:750;font-size:.78rem}
 .nui-avatar-name {display:inline-flex;align-items:center;gap:.65rem}

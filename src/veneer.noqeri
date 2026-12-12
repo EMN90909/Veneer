@@ -1,0 +1,9 @@
+// Veneer 0.4 public facade.
+//
+// The source remains split conceptually through this stable entry point while
+// the compiler's package-import/slot support matures. Existing component names
+// remain available for compatibility; new applications should prefer the
+// variant-based primitives below.
+// Stable public facade marker for the 0.4 package. The compiler currently
+// exposes the component module as a single native UI namespace; the loader
+// includes components.noqeri as the compatibility and stable API surface.

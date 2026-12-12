@@ -90,20 +90,20 @@ jobs:
       - name: Package and validate script-free source
         run: |
           mkdir -p /tmp/nodule
-          /tmp/noqeri-pkg-build/noqeri-pkg pack Noqeri-UI /tmp/nodule/noqeri-components-0.0.4.ndl
-          /tmp/noqeri-pkg-build/noqeri-pkg pack Noqeri-UI /tmp/duplicate.ndl
-          cmp /tmp/nodule/noqeri-components-0.0.4.ndl /tmp/duplicate.ndl
+          /tmp/noqeri-pkg-build/noqeri-pkg pack Noqeri-UI /tmp/nodule/noqeri-components-0.4.0.stash
+          /tmp/noqeri-pkg-build/noqeri-pkg pack Noqeri-UI /tmp/duplicate.stash
+          cmp /tmp/nodule/noqeri-components-0.4.0.stash /tmp/duplicate.stash
           python3 - <<'PY'
           import tarfile, hashlib, pathlib
-          p=pathlib.Path('/tmp/nodule/noqeri-components-0.0.4.ndl')
+          p=pathlib.Path('/tmp/nodule/noqeri-components-0.4.0.stash')
           with tarfile.open(p,'r:gz') as t:
-              assert b'version: "0.0.4"' in t.extractfile('package.noqeri').read()
+              assert b'version: "0.4.0"' in t.extractfile('package.noqeri').read()
               assert 'src/data.noqeri' in t.getnames()
               assert not any(n.endswith(('.js','.mjs','.jsx','.ts','.tsx')) for n in t.getnames())
           print('SHA256',hashlib.sha256(p.read_bytes()).hexdigest())
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: noqeri-components-0.0.4
-          path: /tmp/nodule/noqeri-components-0.0.4.ndl
+          name: noqeri-components-0.4.0
+          path: /tmp/nodule/noqeri-components-0.4.0.stash
           if-no-files-found: error

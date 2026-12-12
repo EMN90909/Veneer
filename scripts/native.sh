@@ -31,7 +31,8 @@ mkdir -p "$TMP/app"
   printf '// Components from Noqeri core (Apache-2.0), prefixed Core*\n'
   sed -E '/^module /d; s/^component ([A-Za-z][A-Za-z_0-9]*)\(/component Core\1(/' "$CORE"
   printf '\n// Components from Noqeri-UI (MIT)\n'
-  cat "$ROOT/src/components.noqeri"
+  sed '/^module /d' "$ROOT/src/veneer.noqeri"
+  sed '/^module /d' "$ROOT/src/components.noqeri"
 } > "$TMP/ui.noqeri"
 # Accept a real application source path, not only the built-in demonstration.
 if [[ -n "$APP_SOURCE" ]]; then

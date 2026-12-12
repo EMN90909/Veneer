@@ -6,7 +6,7 @@ Veneer is a component library and UI foundation for building web interfaces with
 
 Veneer compiles to standard **HTML and CSS**. Its shipped views do not require JavaScript, TypeScript, Node.js, npm, hydration or a browser framework. Where interaction is needed, Veneer uses native browser capabilities and Noqeri's server-side HTTP actions.
 
-> Development version: **0.3.0** · Component expansion: **0.5 layer**
+> Current release: **0.4.0** · Native component system for Noqeri
 
 ---
 
@@ -36,7 +36,7 @@ The library includes:
 - CSS motion with reduced-motion handling
 - Native server-action patterns for request handling and state changes
 
-The component inventory currently documents **204 Veneer component declarations**, alongside **20 prefixed core UI exports** loaded from the Noqeri compiler's UI library.
+The compatibility catalog contains 204 declarations, while the stable 0.4 API uses composable, variant-based primitives. This distinction is intentional: the number of declarations is not the number of behavioral controls.
 
 The newer 0.5 component layer expands the catalog with announcement bars, icon and button groups, segmented controls, responsive tables, metric grids, toasts, steppers, skeleton tables and donut metrics.
 
